@@ -1,0 +1,87 @@
+/* src/components/ui/Modal.module.css */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(5, 5, 5, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-md);
+  animation: fadeIn 0.1s linear;
+}
+
+.modal {
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 12px 12px 0 rgba(204, 255, 0, 0.2);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 2px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-bg);
+}
+
+.title {
+  font-size: 1.25rem;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.closeBtn {
+  background: var(--color-bg);
+  border: 1px solid var(--color-bg);
+  color: var(--color-text);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.closeBtn:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+.content {
+  padding: var(--space-lg);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-bg);
+}
+
+.content::-webkit-scrollbar {
+  width: 10px;
+}
+.content::-webkit-scrollbar-track {
+  background: var(--color-bg);
+  border-left: 1px solid var(--color-border);
+}
+.content::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+}
+.content::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .modal {
+    max-height: 95vh;
+  }
+}

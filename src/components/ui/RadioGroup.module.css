@@ -1,0 +1,126 @@
+/* src/components/ui/RadioGroup.module.css */
+.radioGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Stack them without gap to create a list look */
+  border: 1px solid var(--color-border);
+}
+
+.radioLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 12px 16px;
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.radioLabel:last-child {
+  border-bottom: none;
+}
+
+.radioLabel:hover {
+  background: var(--color-bg-elevated);
+}
+
+.radioLabel.selected {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.radioLabel.selected .labelText {
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.radioInput {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.radioBox {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-weight: bold;
+  font-size: 14px;
+  color: transparent; /* hide X default */
+}
+
+/* Hard brackets effect */
+.radioBox::before {
+  content: '[';
+  position: absolute;
+  left: -8px;
+  color: var(--color-text-muted);
+  font-weight: normal;
+}
+.radioBox::after {
+  content: ']';
+  position: absolute;
+  right: -8px;
+  color: var(--color-text-muted);
+  font-weight: normal;
+}
+
+.radioLabel:hover .radioBox {
+  border-color: var(--color-text);
+}
+
+.radioLabel:hover .radioBox::before,
+.radioLabel:hover .radioBox::after {
+  color: var(--color-text);
+}
+
+.selected .radioBox {
+  border-color: var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-primary); /* Show an X */
+}
+.selected .radioBox::before {
+  content: '\2715'; /* '✕' character for checked state */
+  color: var(--color-primary);
+  position: static;
+}
+.selected .radioBox::after {
+  content: none;
+}
+
+/* Instead of pseudo elements outside, let's just make it a square with an X */
+.selected .radioBox {
+  border: 2px solid var(--color-bg);
+}
+
+.labelText {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+@media (min-width: 600px) {
+  .radioGroup.horizontal {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border: none;
+    gap: var(--space-sm);
+  }
+  .radioGroup.horizontal .radioLabel {
+    flex: 1;
+    min-width: 120px;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+  }
+  .radioGroup.horizontal .radioLabel:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+}

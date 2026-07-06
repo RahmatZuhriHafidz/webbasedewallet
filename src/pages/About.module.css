@@ -1,0 +1,119 @@
+/* src/pages/About.module.css */
+.about {
+  padding: var(--space-3xl) 0;
+  max-width: 800px;
+}
+
+.header {
+  margin-bottom: var(--space-2xl);
+  border-bottom: 4px solid var(--color-border);
+  padding-bottom: var(--space-md);
+}
+
+.header h1 {
+  font-size: 3rem;
+  margin-bottom: var(--space-sm);
+  text-transform: uppercase;
+}
+
+.header p {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xl);
+}
+
+.content h2 {
+  font-size: 1.8rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.content p {
+  margin-bottom: var(--space-md);
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.steps {
+  background: var(--color-bg-card);
+  padding: var(--space-lg);
+  border: 1px dashed var(--color-border);
+  margin-top: var(--space-md);
+}
+
+.steps h4 {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.steps ol {
+  padding-left: var(--space-lg);
+  color: var(--color-text);
+  line-height: 2;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.steps li {
+  margin-bottom: var(--space-xs);
+  border-bottom: 1px dotted var(--color-border);
+  padding-bottom: 4px;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-primary);
+  padding: var(--space-xl);
+}
+
+.supervisors h4 {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xs);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.supervisors ul {
+  list-style: none;
+  padding: 0;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.supervisors li {
+  margin-bottom: var(--space-xs);
+  font-size: 0.9rem;
+}
+
+.supervisors li::before {
+  content: '>';
+  color: var(--color-primary);
+  margin-right: 8px;
+}
+
+.supervisors p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+  .profile { grid-template-columns: 1fr; }
+}

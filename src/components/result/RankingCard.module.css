@@ -1,0 +1,117 @@
+/* src/components/result/RankingCard.module.css */
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.first {
+  border-color: var(--color-primary);
+  box-shadow: 8px 8px 0 rgba(204, 255, 0, 0.2);
+}
+
+.first::before {
+  content: 'TOP CHOICE';
+  position: absolute;
+  top: -12px; left: 16px;
+  background: var(--color-primary);
+  color: var(--color-bg);
+  font-weight: 800;
+  padding: 2px 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  font-family: var(--font-mono);
+}
+
+.rankBadge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.iconGold { color: var(--color-primary); }
+.iconSilver { color: #CCCCCC; }
+.iconBronze { color: #995522; }
+.iconDim { color: var(--color-text-dim); }
+
+.rankNum {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-display);
+}
+
+.first .rankNum {
+  color: var(--color-primary);
+}
+
+.walletInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: var(--font-display);
+  border: 1px solid var(--color-text);
+  background: white;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.name {
+  font-size: 1.5rem;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.scoreInfo {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-card);
+}
+
+.scoreLabel {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.scoreVal {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+.first .scoreVal {
+  color: var(--color-primary);
+}
+
+.recommendBadge {
+  display: none; /* Replaced by the TOP CHOICE pseudo element */
+}
